@@ -1,0 +1,18 @@
+# One-click deploy on https://render.com  (New -> Blueprint -> pick this repo)
+services:
+  - type: web
+    name: smart-gram-panchayat
+    runtime: node
+    plan: starter            # a persistent disk needs a paid plan; the free plan forgets data on restart
+    buildCommand: "echo no build"
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: GP_SECRET
+        generateValue: true
+    disk:
+      name: gp-data
+      mountPath: /data
+      sizeGB: 1
